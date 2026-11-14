@@ -1,302 +1,302 @@
 :root {
-    --text-base: #303030;
-    --text-strong: #202020;
-    --text-brand: #4fbf70;
-    --text-light: #454545;
-    --text-link: blue;
-    --block-brand-light: #a4ff94;
-    --block-focus: #9cd7ff;
-    --block-lightfocus: #e2f0fa;
+  --text-base: #303030;
+  --text-strong: #202020;
+  --text-brand: #4fbf70;
+  --text-light: #454545;
+  --text-link: blue;
+  --block-brand-light: #a4ff94;
+  --block-focus: #9cd7ff;
+  --block-lightfocus: #e2f0fa;
 }
 
 body {
-    /* font-family: system-ui, sans-serif; */
-    font-family: Georgia, sans-serif;
-    font-size: 16px;
-    color: var(--text-base);
-    padding: 0;
-    margin: 0 auto;
-    background: #e3e3e3;
+  /* font-family: system-ui, sans-serif; */
+  font-family: Georgia, sans-serif;
+  font-size: 16px;
+  color: var(--text-base);
+  padding: 0;
+  margin: 0 auto;
+  background: #e3e3e3;
 }
 
 .button-link {
-    font-family: Georgia, sans-serif;
-    border: 0;
-    background: none;
-    cursor: pointer;
-    color: var(--text-link);
+  font-family: Georgia, sans-serif;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  color: var(--text-link);
 }
 
 .button-link:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .mainheader {
-    margin: 0 30px 10px;
+  margin: 0 30px 10px;
 }
 
 .mainheader h1 {
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .mainheader h1 a {
-    color: var(--text-strong);
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-    transition: border-bottom 0.2s ease-in-out;
+  color: var(--text-strong);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-bottom 0.2s ease-in-out;
 }
 
 .mainheader h1 a:hover {
-    color: var(--text-link);
-    border-bottom: 2px solid var(--text-link);
+  color: var(--text-link);
+  border-bottom: 2px solid var(--text-link);
 }
 
 #description {
-    background: #f2f2f2;
+  background: #f2f2f2;
 }
 
 .contentcontainer {
-    display: flex;
+  display: flex;
 }
 
 .plant-container {
-    position: relative;
+  position: relative;
 }
 
 .empty-state {
-    background: var(--block-focus);
-    position: absolute;
-    top: 80px;
-    right: 60px;
-    padding: 30px;
-    border-radius: 12px;
+  background: var(--block-focus);
+  position: absolute;
+  top: 80px;
+  right: 60px;
+  padding: 30px;
+  border-radius: 12px;
 }
 
 .plant-frame {
-    background-color: white;
+  background-color: white;
 }
 
 .content-list {
-    background: #f3f3f3;
+  background: #f3f3f3;
 }
 
 .plantlist {
-    padding-left: 0;
+  padding-left: 0;
 }
 
 .plantlist li {
-    list-style: none;
-    padding: 5px 30px;
-    transition: background 0.3s ease-in-out;
+  list-style: none;
+  padding: 5px 30px;
+  transition: background 0.3s ease-in-out;
 }
 
 .plantlist li:hover {
-    background: var(--block-focus);
+  background: var(--block-focus);
 }
 
 .plantlist li a {
-    text-decoration: none;
+  text-decoration: none;
 }
 
 .plantlist li a:hover {
-    text-decoration: underline;
+  text-decoration: underline;
 }
 
 .latinname {
-    font-style: italic;
-    font-weight: bold;
+  font-style: italic;
+  font-weight: bold;
 }
 
 .latinname-alt {
-    font-style: italic;
-    font-weight: bold;
-    color: var(--text-brand);
+  font-style: italic;
+  font-weight: bold;
+  color: var(--text-brand);
 }
 
 .plantlink {
-    padding-left: 20px;
-    color: var(--text-link);
-    transition: padding-left 0.2s ease-in-out;
+  padding-left: 20px;
+  color: var(--text-link);
+  transition: padding-left 0.2s ease-in-out;
 }
 
 .activePlant {
-    background: var(--block-brand-light);
+  background: var(--block-brand-light);
 }
 
 .image-desc {
-    background: transparent;
-    transition: background 0.2s ease-in-out;
+  background: transparent;
+  transition: background 0.2s ease-in-out;
 }
 
 .image-desc p {
-    margin-top: 6px;
+  margin-top: 6px;
 }
 
 .image-desc:hover {
-    background: var(--block-lightfocus);
+  background: var(--block-lightfocus);
 }
 
 .highlight {
-    background: var(--block-brand-light);
-    font-style: italic;
+  background: var(--block-brand-light);
+  font-style: italic;
 }
 
 #content img {
-    max-width: 100%;
+  max-width: 100%;
 }
 
 @media only screen and (min-device-width: 500px) {
-    .mainheader {
-        display: flex;
-        align-items: baseline;
-    }
-
-    .mainheader .button-link {
-        margin-left: 20px;
-    }
-
-    .mobile-nav {
-        display: none;
-    }
-
-    .contentcontainer {
-        flex-direction: row-reverse;
-        justify-content: space-between;
-    }
-
-    #description {
-        margin: 10px 0;
-        padding: 10px 30px;
-    }
-    
-    .plantlist li:hover .plantlink {
-        padding-left: 15px;
-    }
-    
-    .plant-frame {
-        height: calc(100vh - 100px);
-        width: 60%;
-        min-width: 350px;
-        overflow-y: auto;
-        margin-right: 30px;
-        flex-grow: 1;
-        padding: 0 30px;
-        border: 1px #cecece solid;
-        border-radius: 12px;
-    }
-    
-    .content-list {
-        height: calc(100vh - 104px);
-        overflow-y: auto;
-        border: 1px #cecece solid;
-        border-left: 0;
-        border-radius: 0 15px 15px 0;
-        margin-right: 30px;
-        padding-top: 5px;
-    }
-    
-    .content-list h2, .content-list h4 {
-        margin: 0.7em 30px 0.5em;
-    }
-
-    .plant-data {
-        display: flex;
-        flex-direction: row;
-        align-items: last baseline;
-        flex-wrap: wrap;
-        margin: 18px auto;
-    }
-
-    .plant-data .latinname,
-    .plant-data .latinname-alt {
-        width: 50%;
-        margin: 0 auto 10px;
-    }
-
-    .plant-data .familyname {
-        width: 50%;
-        margin: 0 auto 10px;
-    }
-
-    .plant-data .commonname {
-        width: 50%;
-        margin: 0;
-    }
-
-    .plant-data .cc-score {
-        width: 50%;
-    }
+  .mainheader {
+    display: flex;
+    align-items: baseline;
+  }
+  
+  .mainheader .button-link {
+    margin-left: 20px;
+  }
+  
+  .mobile-nav {
+    display: none;
+  }
+  
+  .contentcontainer {
+    flex-direction: row-reverse;
+    justify-content: space-between;
+  }
+  
+  #description {
+    margin: 10px 0;
+    padding: 10px 30px;
+  }
+  
+  .plantlist li:hover .plantlink {
+    padding-left: 15px;
+  }
+  
+  .plant-frame {
+    height: calc(100vh - 100px);
+    width: 60%;
+    min-width: 350px;
+    overflow-y: auto;
+    margin-right: 30px;
+    flex-grow: 1;
+    padding: 0 30px;
+    border: 1px #cecece solid;
+    border-radius: 12px;
+  }
+  
+  .content-list {
+    height: calc(100vh - 104px);
+    overflow-y: auto;
+    border: 1px #cecece solid;
+    border-left: 0;
+    border-radius: 0 15px 15px 0;
+    margin-right: 30px;
+    padding-top: 5px;
+  }
+  
+  .content-list h2, .content-list h4 {
+    margin: 0.7em 30px 0.5em;
+  }
+  
+  .plant-data {
+    display: flex;
+    flex-direction: row;
+    align-items: last baseline;
+    flex-wrap: wrap;
+    margin: 18px auto;
+  }
+  
+  .plant-data .latinname,
+  .plant-data .latinname-alt {
+    width: 50%;
+    margin: 0 auto 10px;
+  }
+  
+  .plant-data .familyname {
+    width: 50%;
+    margin: 0 auto 10px;
+  }
+  
+  .plant-data .commonname {
+    width: 50%;
+    margin: 0;
+  }
+  
+  .plant-data .cc-score {
+    width: 50%;
+  }
 }
 
 @media only screen and (max-device-width: 500px) {
-    body.homebody {
-        display: flex;
-        flex-direction: column;
-        height: 100vh;
-    }
-
-    .mainheader {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        margin: 0 10px 10px;
-    }
-
-    .mainheader h1 {
-        width: 100%;
-        margin-bottom: 15px;
-        font-size: 1.5em;
-    }
-
-    .mobileheaderfancy {
-        font-size: 0.65em;
-    }
-
-    .mobile-nav {
-        display: none;
-    }
-
-    body:not(.homebody) .content-list {
-        display: none;
-    }
-
-    .contentcontainer {
-        height: inherit;
-        overflow-y: auto;
-        background: #f3f3f3;
-    }
-
-    #description {
-        padding: 0 10px;
-    }
-
-    .content-list h2, .content-list h4 {
-        padding: 0 10px;
-    }
-
-    .missing {
-        padding-bottom: 40px;
-    }
-
-    .empty-state {
-        display: none;
-    }
-
-    .plantlist li {
-        padding: 5px 10px;
-    }
-
-    body.homebody .plant-frame {
-        display: none;
-    }
-
-    .plant-frame {
-        flex-grow: 1;
-        border: 0;
-        padding: 0 10px;
-    }
-
-    .plant-data {
-        margin: 0 auto 20px;
-    }
+  body.homebody {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  
+  .mainheader {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    margin: 0 10px 10px;
+  }
+  
+  .mainheader h1 {
+    width: 100%;
+    margin-bottom: 15px;
+    font-size: 1.5em;
+  }
+  
+  .mobileheaderfancy {
+    font-size: 0.65em;
+  }
+  
+  .mobile-nav {
+    display: none;
+  }
+  
+  body:not(.homebody) .content-list {
+    display: none;
+  }
+  
+  .contentcontainer {
+    height: inherit;
+    overflow-y: auto;
+    background: #f3f3f3;
+  }
+  
+  #description {
+    padding: 0 10px;
+  }
+  
+  .content-list h2, .content-list h4 {
+    padding: 0 10px;
+  }
+  
+  .missing {
+    padding-bottom: 40px;
+  }
+  
+  .empty-state {
+    display: none;
+  }
+  
+  .plantlist li {
+    padding: 5px 10px;
+  }
+  
+  body.homebody .plant-frame {
+    display: none;
+  }
+  
+  .plant-frame {
+    flex-grow: 1;
+    border: 0;
+    padding: 0 10px;
+  }
+  
+  .plant-data {
+    margin: 0 auto 20px;
+  }
 }

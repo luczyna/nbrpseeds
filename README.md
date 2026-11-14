@@ -35,6 +35,12 @@ Each plant entry in the main list includes:
 | Hosting | Static (GitHub Pages, Apache, etc.) |
 | Plant Content | Individual HTML files served via iframe |
 
+To run locally:
+
+```
+npx serve -l 3000
+```
+
 ### Directory Structure
 
 ```
