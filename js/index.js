@@ -3,10 +3,12 @@ const mobilenav = document.getElementById('toggleMobileNav');
 
 if (isSmallScreen()) {
   mobilenav.addEventListener('click', togglePlantList, false);
+} else {
+  scrollNavToSelection();
 }
 
+
 function togglePlantList() {
-  const content = document.getElementById('content');
   const list = document.getElementById('contentlist');
   const frame = document.getElementById('plantcontent');
 
@@ -18,12 +20,7 @@ function togglePlantList() {
     list.style.display = "block";
     mobilenav.textContent = hide;
 
-    window.setTimeout(() => {                
-      content.scrollTo = content.getAttribute('dataScrollPos');
-      const who = location.toString().substring(location.toString().lastIndexOf('/')+1) + '.html'
-
-      content.querySelector(`li a[href="${who}"]`).parentNode.scrollIntoView({ behavior: "instant", block: "nearest" });
-    }, 50);
+    scrollNavToSelection()
   } else {
     frame.style.display = "block";
     list.style.display = "none";
@@ -33,4 +30,11 @@ function togglePlantList() {
 
 function isSmallScreen() {
     return window.innerWidth <= 500;
+}
+
+function scrollNavToSelection() {
+  const who = location.toString().substring(location.toString().lastIndexOf('/')+1) + '.html'
+  content.querySelector(`li a[href="${who}"]`).parentNode.scrollIntoView({ behavior: "instant", block: "center" });
+  // window.setTimeout(() => {                
+  // }, 50);
 }
