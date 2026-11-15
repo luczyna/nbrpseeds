@@ -1,6 +1,8 @@
 // TODO share links with plants in url
 // TODO search content (but how for all html??)
 const mobilenav = document.getElementById('toggleMobileNav');
+console.log('hellow and welcom');
+
 
 if (isSmallScreen()) {
   mobilenav.addEventListener('click', showPlantList, false);
