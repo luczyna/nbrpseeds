@@ -14,6 +14,7 @@
         <p class="empty-state">choose a plant from the list</p>
       </div>
       <div class="content-list" id="contentlist">
+        <button class="button-link filter-link" type="button" id="toggleFilter">filter</button>
         <h2 id="forbes">Forbs</h2>
         <ul id="forbelist" class="plantlist">
           <li><span class="latinname">Actaea pachypoda</span> / Family: Ranunculaceae<br><a href="plants/whbanebry.html"><span class="plantlink">White Baneberry/Doll's Eye</span></a>, Swink/Wilhelm #8</li>
@@ -106,6 +107,83 @@
           <li><span class="latinname">Spartina pectinata</span> / Family: Poaceae<br><a href="plants/prairiecord.html"><span class="plantlink">Prairie Cord Grass</span></a>, Swink/Wilhelm #4</li>
           <li><span class="latinname">Sporobolus heterolepis</span> / Family: Poaceae<br><a href="plants/dropseed.html"><span class="plantlink">Prairie/Northern Dropseed</span></a>, Swink/Wilhelm #10</li>
         </ul>
+      </div>
+      <div class="filter-frame" id="filtercontent">
+        <h2>filter plants by:</h2>
+        <label>
+          <span class="label">search <span class="label-status" id="search-results"></span></span>
+          <input type="text" id="search" />
+        </label>
+
+        <p class="checkbox-row">
+          <span class="label">search only:</span>
+
+          <label>
+            <input type="checkbox" id="search" />
+            <span class="label">name</span>
+          </label>
+  
+          <label>
+            <input type="checkbox" id="search" />
+            <span class="label">family</span>
+          </label>
+  
+          <label>
+            <input type="checkbox" id="search" />
+            <span class="label">habitat</span>
+          </label>
+  
+          <label>
+            <input type="checkbox" id="search" />
+            <span class="label">cc score</span>
+          </label>
+        </p>
+
+        <hr />
+        <label>
+          <span class="label">family <span class="label-status" id="familyList-stats"></span></span>
+          <select id="familyList" multiple size="3">
+            <option value="Amaryllidaceae">Amaryllidaceae</option>
+            <option value="Apiaceae">Apiaceae</option>
+            <option value="Araceae">Araceae</option>
+            <option value="Asclepiadaceae">Asclepiadaceae</option>
+            <option value="Asteraceae">Asteraceae</option>
+            <option value="Boraginaceae">Boraginaceae</option>
+            <option value="Brassicaceae">Brassicaceae</option>
+            <option value="Caprifoliaceae">Caprifoliaceae</option>
+            <option value="Caryophyllaceae">Caryophyllaceae</option>
+            <option value="Celastraceae">Celastraceae</option>
+            <option value="Commelinaceae">Commelinaceae</option>
+            <option value="Cyperaceae">Cyperaceae</option>
+            <option value="Fabaceae">Fabaceae</option>
+            <option value="Gentianaceae">Gentianaceae</option>
+            <option value="Hydrophyllaceae">Hydrophyllaceae</option>
+            <option value="Hypericaceae">Hypericaceae</option>
+            <option value="Iridaceae">Iridaceae</option>
+            <option value="Lamiaceae">Lamiaceae</option>
+            <option value="Liliaceae">Liliaceae</option>
+            <option value="Orobanchaceae">Orobanchaceae</option>
+            <option value="Oxalidaceae">Oxalidaceae</option>
+            <option value="Papaveraceae">Papaveraceae</option>
+            <option value="Poaceae">Poaceae</option>
+            <option value="Polemoniaceae">Polemoniaceae</option>
+            <option value="Primulaceae">Primulaceae</option>
+            <option value="Ranunculaceae">Ranunculaceae</option>
+            <option value="Rhamnaceae">Rhamnaceae</option>
+            <option value="Rosaceae">Rosaceae</option>
+            <option value="Scrophulariaceae">Scrophulariaceae</option>
+            <option value="Violaceae">Violaceae</option>
+          </select>
+        </label>
+
+        <!-- 
+        <label>
+          <span class="label">cc score <span class="label-status" id="search-results"></span></span>
+          <input type="text" id="ccscoreRange" />
+        </label> -->
+
+        <!-- <br /> -->
+        <button type="button" class="button-link filter-reset">reset filter</button>
       </div>
     </main>
     <script src="js/plants.js"></script>
