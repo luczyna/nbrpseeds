@@ -88,6 +88,16 @@ body {
   background: #f3f3f3;
 }
 
+.filter-active {
+  background: var(--block-brand-light);
+  font-style: italic;
+  text-decoration: underline;
+}
+
+#filterFamilySection {
+  display: none;
+}
+
 .filter-reset {
   margin-left: 20px;
 }
