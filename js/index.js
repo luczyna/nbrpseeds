@@ -1,52 +1,55 @@
 (function() {
   const mobilenav = document.getElementById('toggleMobileNav');
+  const filter = initFilter();
 
-  if (isSmallScreen()) {
+  if (mobilenav && isSmallScreen()) {
     mobilenav.addEventListener('click', togglePlantList, false);
   } else {
     scrollNavToSelection();
   }
 
-  // almost pretty much last: filter panel toggle
-  // family filtering of plants
-  const filter = {
-    specimins: [],
-    elements: {},
-    status: {},
-    active: 'text',
-    control: {
-      visible: false
-    }
-  };
+  function initFilter() {
+    const filter = {
+      specimins: [],
+      elements: {},
+      status: {},
+      active: 'text',
+      control: {
+        visible: false
+      }
+    };
 
-  filter.elements.container = document.getElementById('filtercontent');
-  filter.elements.inputSection = document.getElementById('filterInputSection');
-  filter.elements.familySection = document.getElementById('filterFamilySection');
-  filter.elements.byInput = document.getElementById('filterByInput');
-  filter.elements.byFamily = document.getElementById('filterByFamily');
-  filter.elements.textSearch = document.getElementById('textSearch');
-  filter.elements.filterName = document.getElementById('filterName');
-  filter.elements.filterFamily = document.getElementById('filterFamily');
-  filter.elements.filterHabitat = document.getElementById('filterHabitat');
-  filter.elements.filterCC = document.getElementById('filterCC');
-  filter.status.search = document.getElementById('searchResults');
-  filter.elements.familyList = document.getElementById('familyList');
-  filter.status.familyList = document.getElementById('familyList-stats');
-  filter.elements.reset = document.getElementById('filterReset');
-  filter.elements.control = document.getElementById('toggleFilter');
+    filter.elements.container = document.getElementById('filtercontent');
+    filter.elements.inputSection = document.getElementById('filterInputSection');
+    filter.elements.familySection = document.getElementById('filterFamilySection');
+    filter.elements.byInput = document.getElementById('filterByInput');
+    filter.elements.byFamily = document.getElementById('filterByFamily');
+    filter.elements.textSearch = document.getElementById('textSearch');
+    filter.elements.filterName = document.getElementById('filterName');
+    filter.elements.filterFamily = document.getElementById('filterFamily');
+    filter.elements.filterHabitat = document.getElementById('filterHabitat');
+    filter.elements.filterCC = document.getElementById('filterCC');
+    filter.status.search = document.getElementById('searchResults');
+    filter.elements.familyList = document.getElementById('familyList');
+    filter.status.familyList = document.getElementById('familyList-stats');
+    filter.elements.reset = document.getElementById('filterReset');
+    filter.elements.control = document.getElementById('toggleFilter');
 
-  filter.elements.byInput.addEventListener('click', updateFilterType, false);
-  filter.elements.byFamily.addEventListener('click', updateFilterType, false);
-  filter.elements.familyList.addEventListener('change', familyListFilterUpdate, false);
-  filter.elements.textSearch.addEventListener('input', searchFilterUpdate, false);
-  filter.elements.filterName.addEventListener('input', searchFilterUpdate, false);
-  filter.elements.filterFamily.addEventListener('input', searchFilterUpdate, false);
-  filter.elements.filterHabitat.addEventListener('input', searchFilterUpdate, false);
-  filter.elements.filterCC.addEventListener('input', searchFilterUpdate, false);
-  filter.elements.reset.addEventListener('click', resetFilter, false);
-  filter.elements.control.addEventListener('click', toggleFilter, false);
+    filter.elements.byInput.addEventListener('click', updateFilterType, false);
+    filter.elements.byFamily.addEventListener('click', updateFilterType, false);
+    filter.elements.familyList.addEventListener('change', familyListFilterUpdate, false);
+    filter.elements.textSearch.addEventListener('input', searchFilterUpdate, false);
+    filter.elements.filterName.addEventListener('input', searchFilterUpdate, false);
+    filter.elements.filterFamily.addEventListener('input', searchFilterUpdate, false);
+    filter.elements.filterHabitat.addEventListener('input', searchFilterUpdate, false);
+    filter.elements.filterCC.addEventListener('input', searchFilterUpdate, false);
+    filter.elements.reset.addEventListener('click', resetFilter, false);
+    filter.elements.control.addEventListener('click', toggleFilter, false);
 
-  function toggleFilter(event) {
+    return filter;
+  }
+
+  function toggleFilter() {
     filter.control.visible = !filter.control.visible;
 
     if (filter.control.visible) {
@@ -178,6 +181,12 @@
 
     // reset them all
     list.querySelectorAll(`li`).forEach(h => { h.style.display = ''; });
+    const headers = {
+      grass: document.getElementById('grasssedge'),
+      forb: document.getElementById('forbes')
+    };
+    headers.grass.style.display = '';
+    headers.forb.style.display = '';
     
     // populate the hidethese list
     const specnames = filter.specimins;
@@ -189,8 +198,21 @@
 
     if (hidethese.length) {
       hidethese.forEach(h => { h.style.display = 'None'; });
-      // console.log(hidethese);
+
       // Look for forb and grass list length and hideshow headers
+      // const forbTypeCheck = PLANTDATA.filter(p => specnames.includes(p.latinname)).map(f => f.forb);
+      // if (forbTypeCheck.every(f => { f === false }))
+      const count = {
+        forb: PLANTDATA.filter(p => p.forb).length,
+        grass: PLANTDATA.filter(p => !p.forb).length
+      }
+      if (grasssedgelist.querySelectorAll(`li[style*="display: none"]`).length === count.grass) {
+        headers.grass.style.display = 'none';
+      }
+
+      if (forbelist.querySelectorAll(`li[style*="display: none"]`).length === count.forb) {
+        headers.forb.style.display = 'none';
+      }
     }
   }
 
@@ -207,13 +229,6 @@
     allSpeciminsInFilter();
     contentListNavFiltering();
   }
-  // hide navigation items
-  // reset filter family
-  // reset navigation items
-  // search of items
-  // search of only spefied keys
-  // reset of search
-  // reset of search filter
 
   function togglePlantList() {
     const list = document.getElementById('contentlist');
@@ -222,7 +237,7 @@
     const show = "❮ see plant list";
     const hide = "❱ hide plant list";
 
-    if (mobilenav.textContent === show) {
+    if (mobilenav.textContent.trim() === show) {
       frame.style.display = "none";
       list.style.display = "block";
       mobilenav.textContent = hide;
@@ -232,6 +247,10 @@
       frame.style.display = "block";
       list.style.display = "none";
       mobilenav.textContent = show;
+
+      if (filter.control.visible) {
+        toggleFilter();
+      }
     }
   }
 

@@ -83,15 +83,22 @@ body {
   background-color: white;
 }
 
-.content-list,
-.filter-link {
+.content-list {
   background: #f3f3f3;
 }
 
 .filter-link {
+  background: #f3f3f3;
   border-radius: 5px;
   padding: 4px 12px;
   border: 2px var(--block-lightfocus) solid;
+}
+
+.filter-link {
+  position: sticky;
+  top: 18px;
+  right: 16px;
+  float: right;
 }
 
 .filter-link:hover {
@@ -166,14 +173,9 @@ body {
 
 .filter-frame {
   background: #f9f9f9f7;
-  position: absolute;
-  width: 55%;
   padding: 0 15px 15px;
-  right: 10px;
-  top: 89px;
   border: 3px darkslategray solid;
   border-radius: 15px;
-  /* color: snow; */
 }
 
 .image-desc {
@@ -249,12 +251,12 @@ body {
     margin: 0.7em 30px 0.5em;
   }
 
-  .filter-link {
+  /* .filter-link {
     position: sticky;
     top: 18px;
     right: 16px;
     float: right;
-  }
+  } */
   
   .plant-data {
     display: flex;
@@ -283,6 +285,13 @@ body {
   .plant-data .cc-score {
     width: 50%;
   }
+
+  .filter-frame {
+    position: absolute;
+    width: 55%;
+    right: 10px;
+    top: 89px;
+  }
 }
 
 /* MOBILE STYLES */
@@ -304,8 +313,8 @@ body {
   }
   
   .contentcontainer {
-    height: inherit;
-    overflow-y: auto;
+    /* height: inherit; */
+    /* overflow-y: auto; */
     background: #f3f3f3;
   }
   
@@ -319,6 +328,10 @@ body {
   
   body:not(.homebody) .content-list {
     display: none;
+  }
+
+  .content-list {
+    width: 100%;
   }
   
   .content-list h2, .content-list h4 {
@@ -349,5 +362,16 @@ body {
   
   .plant-data {
     margin: 0 auto 20px;
+  }
+
+  .filter-frame {
+    position: absolute;
+    right: 10px;
+    left: 10px;
+    top: 144px;
+  }
+
+  .filter-link {
+    top: 104px;
   }
 }
