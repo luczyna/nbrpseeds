@@ -9,6 +9,14 @@
   --block-lightfocus: #e2f0fa;
 }
 
+html {
+  box-sizing: border-box;
+}
+
+*, *:before, *:after {
+  box-sizing: inherit;
+}
+
 body {
   /* font-family: system-ui, sans-serif; */
   font-family: Georgia, sans-serif;
@@ -245,6 +253,8 @@ body {
     border-radius: 0 15px 15px 0;
     margin-right: 30px;
     padding-top: 5px;
+    width: 40%;
+    max-width: 450px;
   }
   
   .content-list h2, .content-list h4 {
@@ -288,8 +298,9 @@ body {
 
   .filter-frame {
     position: absolute;
-    width: 55%;
-    right: 10px;
+    /* width: 55%; */
+    /* right: 10px; */
+    left: 475px;
     top: 89px;
   }
 }
