@@ -13,9 +13,13 @@
     specimins: [],
     elements: {},
     status: {},
-    active: 'text'
+    active: 'text',
+    control: {
+      visible: false
+    }
   };
 
+  filter.elements.container = document.getElementById('filtercontent');
   filter.elements.inputSection = document.getElementById('filterInputSection');
   filter.elements.familySection = document.getElementById('filterFamilySection');
   filter.elements.byInput = document.getElementById('filterByInput');
@@ -29,6 +33,7 @@
   filter.elements.familyList = document.getElementById('familyList');
   filter.status.familyList = document.getElementById('familyList-stats');
   filter.elements.reset = document.getElementById('filterReset');
+  filter.elements.control = document.getElementById('toggleFilter');
 
   filter.elements.byInput.addEventListener('click', updateFilterType, false);
   filter.elements.byFamily.addEventListener('click', updateFilterType, false);
@@ -39,6 +44,17 @@
   filter.elements.filterHabitat.addEventListener('input', searchFilterUpdate, false);
   filter.elements.filterCC.addEventListener('input', searchFilterUpdate, false);
   filter.elements.reset.addEventListener('click', resetFilter, false);
+  filter.elements.control.addEventListener('click', toggleFilter, false);
+
+  function toggleFilter(event) {
+    filter.control.visible = !filter.control.visible;
+
+    if (filter.control.visible) {
+      show(filter.elements.container, true);
+    } else {
+      hide(filter.elements.container, true);
+    }
+  }
 
   function updateFilterType(event) {
     if (event.target.id === 'filterByInput') {

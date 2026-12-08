@@ -88,6 +88,21 @@ body {
   background: #f3f3f3;
 }
 
+.filter-link {
+  border-radius: 5px;
+  padding: 4px 12px;
+  border: 2px var(--block-lightfocus) solid;
+}
+
+.filter-link:hover {
+  background: white;
+  border-color: var(--text-brand);
+}
+
+.filter-link:focus {
+  border-color: var(--block-brand-light);
+}
+
 .filter-active {
   background: var(--block-brand-light);
   font-style: italic;
@@ -98,8 +113,12 @@ body {
   display: none;
 }
 
-.filter-reset {
-  margin-left: 20px;
+.label-status {
+  margin-left: 6px;
+}
+
+.filter-frame {
+  display: none;
 }
 
 .plantlist {
@@ -146,7 +165,7 @@ body {
 }
 
 .filter-frame {
-  background: #f9f9f9e3;
+  background: #f9f9f9f7;
   position: absolute;
   width: 55%;
   padding: 0 15px 15px;
@@ -232,8 +251,8 @@ body {
 
   .filter-link {
     position: sticky;
-    top: 23px;
-    right: 4px;
+    top: 18px;
+    right: 16px;
     float: right;
   }
   
